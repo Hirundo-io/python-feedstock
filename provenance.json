@@ -1,0 +1,47 @@
+{
+  "archives": [
+    {
+      "archive": "linux-64/python-3.14.11-hirundo_heae1dce_102_cp314.conda",
+      "sha256": "2babc6affede18cb84d5af193e241a9e5dc9ed56f408b4c34ea5abd03fd2574c",
+      "source_archive": "https://conda.anaconda.org/conda-forge/linux-64/python-3.14.11-heae1dce_100_cp314.conda",
+      "source_sha256": "8c3e7b1811bbee55417649d4b20b4562873b35e44c62273df2f45c80bf735151"
+    },
+    {
+      "archive": "linux-aarch64/python-3.14.11-hirundo_hdb0ee52_102_cp314.conda",
+      "sha256": "4bd74595e44e429bbd8836d87f6c4b216e4e051011df8dd6df4ab5f4743b221f",
+      "source_archive": "https://conda.anaconda.org/conda-forge/linux-aarch64/python-3.14.11-hdb0ee52_100_cp314.conda",
+      "source_sha256": "8f75f0a0c6cbf75260c225e4cbbe97ded766288915d80fca74fb0fd68abd7dff"
+    },
+    {
+      "archive": "osx-arm64/python-3.14.11-hirundo_h44ed58d_102_cp314.conda",
+      "sha256": "9b64f27322881523a3f95d02c28f77aefc670ac62fbfeabf7625712d2617b0a5",
+      "source_archive": "https://conda.anaconda.org/conda-forge/osx-arm64/python-3.14.11-h44ed58d_100_cp314.conda",
+      "source_sha256": "d66a4a268fa8169ee966aa43aaf79e1680e2989381f89668a4004d5cf3092a4a"
+    }
+  ],
+  "changed_paths": [
+    "lib/python3.14/__pycache__/ssl.cpython-314.pyc",
+    "lib/python3.14/http/__pycache__/client.cpython-314.pyc",
+    "lib/python3.14/http/client.py",
+    "lib/python3.14/ssl.py"
+  ],
+  "fixes": [
+    "CVE-2026-147483",
+    "CVE-2026-19552"
+  ],
+  "patches": [
+    {
+      "file": "hirundo/patches/gh-163335-http-client.patch",
+      "fixes": "CVE-2026-147483",
+      "sha256": "da39a038bf1b95bb4713f0befa2de9c2b47d2797fb7b956fa48b98e9ca7e0231",
+      "upstream": "https://github.com/python/cpython/commit/03cc8bb1ea4d62d069124cebba437e2c7145021c"
+    },
+    {
+      "file": "hirundo/patches/gh-161503-ssl.patch",
+      "fixes": "CVE-2026-19552",
+      "sha256": "1d1234a9589564723ceedb3ee6b38a116ae87c91234abc77629971b16bebe54a",
+      "upstream": "https://github.com/python/cpython/commit/e71fc0b3e4b3c65630396a0dab7ca347ccb6ef62"
+    }
+  ],
+  "recipe": "https://github.com/Hirundo-io/python-feedstock/tree/a7961b9d2d22d91f07800fc379fe4e8f8472a139/hirundo"
+}
