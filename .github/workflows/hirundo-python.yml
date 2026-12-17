@@ -1,0 +1,48 @@
+name: Native Python 3.14.11 build 101 checks
+on:
+  push:
+    branches: [hirundo-3.14.11-gh-163335]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.repository == 'Hirundo-io/python-feedstock'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: ubuntu-24.04
+            subdir: linux-64
+            pixi: pixi-x86_64-unknown-linux-musl
+            pixi_sha256: c81a16595e9e925fac3b12fe50cedbf415619a421ad2b72c1bba2a6ba6c2454a
+          - image: macos-15
+            subdir: osx-arm64
+            pixi: pixi-aarch64-apple-darwin
+            pixi_sha256: 3b351fe52f3d12147457b6e55e3ab617cf43a5011f92230a4c506f9676caff8f
+    runs-on: ${{ matrix.image }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Install Pixi 0.84.1
+        env:
+          ASSET: ${{ matrix.pixi }}
+          ASSET_SHA256: ${{ matrix.pixi_sha256 }}
+        run: |
+          curl -fsSL -o pixi.tar.gz "https://github.com/prefix-dev/pixi/releases/download/v0.84.1/$ASSET.tar.gz"
+          echo "$ASSET_SHA256  pixi.tar.gz" | shasum -a 256 -c
+          mkdir -p "$HOME/.local/bin" && tar -xzf pixi.tar.gz -C "$HOME/.local/bin" pixi
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Fetch the published archive
+        run: |
+          git fetch --depth 1 origin packages/python-3.14.11-101
+          git log -1 --format='packages commit %H' FETCH_HEAD
+          mkdir published && git archive FETCH_HEAD | tar -x -C published
+          cd published && shasum -a 256 -c SHA256SUMS
+      - name: Test the published archive
+        env:
+          SUBDIR: ${{ matrix.subdir }}
+        run: bash hirundo/check.sh "$SUBDIR" published/"$SUBDIR"/python-*.conda
