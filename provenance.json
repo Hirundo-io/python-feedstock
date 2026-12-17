@@ -1,0 +1,29 @@
+{
+  "archives": [
+    {
+      "archive": "linux-64/python-3.14.11-hirundo_heae1dce_101_cp314.conda",
+      "sha256": "7992dce50ca3bb8ae3a00bf9875b1b7b0cf2101b1da3fd34b0c4035fe03c18fb",
+      "source_archive": "https://conda.anaconda.org/conda-forge/linux-64/python-3.14.11-heae1dce_100_cp314.conda",
+      "source_sha256": "8c3e7b1811bbee55417649d4b20b4562873b35e44c62273df2f45c80bf735151"
+    },
+    {
+      "archive": "osx-arm64/python-3.14.11-hirundo_h44ed58d_101_cp314.conda",
+      "sha256": "a00da12f40ac2979f2448e7baea5285b4fed83a998ae6d18564b22410854ff2c",
+      "source_archive": "https://conda.anaconda.org/conda-forge/osx-arm64/python-3.14.11-h44ed58d_100_cp314.conda",
+      "source_sha256": "d66a4a268fa8169ee966aa43aaf79e1680e2989381f89668a4004d5cf3092a4a"
+    }
+  ],
+  "changed_paths": [
+    "lib/python3.14/http/client.py",
+    "lib/python3.14/http/__pycache__/client.cpython-314.pyc"
+  ],
+  "fixes": [
+    "CVE-2026-147483"
+  ],
+  "patch": {
+    "file": "hirundo/patches/gh-163335-http-client.patch",
+    "sha256": "da39a038bf1b95bb4713f0befa2de9c2b47d2797fb7b956fa48b98e9ca7e0231",
+    "upstream": "https://github.com/python/cpython/commit/03cc8bb1ea4d62d069124cebba437e2c7145021c"
+  },
+  "recipe": "https://github.com/Hirundo-io/python-feedstock/tree/4c5d26d8bdeb17bde1674f467ae532c61ab94884/hirundo"
+}
