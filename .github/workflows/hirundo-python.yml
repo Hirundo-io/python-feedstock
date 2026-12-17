@@ -1,7 +1,7 @@
-name: Native Python 3.14.11 build 101 checks
+name: Native Python 3.14.11 build 102 checks
 on:
   push:
-    branches: [hirundo-3.14.11-gh-163335]
+    branches: [hirundo-3.14.11-102]
 
 permissions:
   contents: read
@@ -17,6 +17,10 @@ jobs:
             subdir: linux-64
             pixi: pixi-x86_64-unknown-linux-musl
             pixi_sha256: c81a16595e9e925fac3b12fe50cedbf415619a421ad2b72c1bba2a6ba6c2454a
+          - image: ubuntu-24.04-arm
+            subdir: linux-aarch64
+            pixi: pixi-aarch64-unknown-linux-musl
+            pixi_sha256: 0595613aedd95f84f90a55ba4b51fc1e4b86afb4eaa3e34ca3f3454d8f22c2e6
           - image: macos-15
             subdir: osx-arm64
             pixi: pixi-aarch64-apple-darwin
@@ -38,7 +42,7 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Fetch the published archive
         run: |
-          git fetch --depth 1 origin packages/python-3.14.11-101
+          git fetch --depth 1 origin packages/python-3.14.11-102
           git log -1 --format='packages commit %H' FETCH_HEAD
           mkdir published && git archive FETCH_HEAD | tar -x -C published
           cd published && shasum -a 256 -c SHA256SUMS

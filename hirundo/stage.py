@@ -11,10 +11,19 @@ import zipfile
 from compression import zstd
 from pathlib import Path
 
-from repack import CHANNEL, PATCH, SOURCES
+from repack import CHANNEL, PATCHES, SOURCES, changed_paths
 
 HERE = Path(__file__).resolve().parent
-UPSTREAM_FIX = "https://github.com/python/cpython/commit/03cc8bb1ea4d62d069124cebba437e2c7145021c"
+UPSTREAM = {
+    "gh-163335-http-client.patch": (
+        "CVE-2026-147483",
+        "https://github.com/python/cpython/commit/03cc8bb1ea4d62d069124cebba437e2c7145021c",
+    ),
+    "gh-161503-ssl.patch": (
+        "CVE-2026-19552",
+        "https://github.com/python/cpython/commit/e71fc0b3e4b3c65630396a0dab7ca347ccb6ef62",
+    ),
+}
 
 
 def digest(path: Path, algorithm: str) -> str:
@@ -77,12 +86,17 @@ def main() -> None:
     (args.out / "SHA256SUMS").write_text("\n".join(sums) + "\n")
     provenance = {
         "archives": archives,
-        "changed_paths": [
-            "lib/python3.14/http/client.py",
-            "lib/python3.14/http/__pycache__/client.cpython-314.pyc",
+        "changed_paths": changed_paths(),
+        "fixes": sorted(fix for fix, _ in UPSTREAM.values()),
+        "patches": [
+            {
+                "file": f"hirundo/patches/{patch.name}",
+                "fixes": UPSTREAM[patch.name][0],
+                "sha256": digest(patch, "sha256"),
+                "upstream": UPSTREAM[patch.name][1],
+            }
+            for patch in PATCHES
         ],
-        "fixes": ["CVE-2026-147483"],
-        "patch": {"file": f"hirundo/patches/{PATCH.name}", "sha256": digest(PATCH, "sha256"), "upstream": UPSTREAM_FIX},
         "recipe": f"https://github.com/Hirundo-io/python-feedstock/tree/{recipe_commit}/hirundo",
     }
     (args.out / "provenance.json").write_text(json.dumps(provenance, indent=2, sort_keys=True) + "\n")
